@@ -9,8 +9,8 @@
 | [`HenshinOS/android_vendor_henshin_os`](https://github.com/HenshinOS/android_vendor_henshin_os) | `vendor/henshin` | `henshin-17` | Standalone ✅ (+ `bootanimation.zip`) |
 | [`HenshinOS/android_packages_apps_SettingsIntelligence`](https://github.com/HenshinOS/android_packages_apps_SettingsIntelligence) | `packages/apps/SettingsIntelligence` | `henshin-17` | Standalone ✅ |
 | [`HenshinOS/android_packages_apps_HenshinOS_SetupWizard`](https://github.com/HenshinOS/android_packages_apps_HenshinOS_SetupWizard) | `packages/apps/SetupWizard` | `henshin-17` | Standalone ✅ |
-| [`HenshinOS/android_packages_apps_Settings`](https://github.com/HenshinOS/android_packages_apps_Settings) | `packages/apps/Settings` | `henshin-17` | Migrasi berjalan |
-| `android_frameworks_base` | `frameworks/base` | `henshin-expanded-blocks` *(sementara `Xtra-Manager-Software`)* | Menunggu migrasi |
+| [`HenshinOS/android_packages_apps_Settings`](https://github.com/HenshinOS/android_packages_apps_Settings) | `packages/apps/Settings` | `henshin-17` | Standalone ✅ |
+| `android_frameworks_base` | `frameworks/base` | `henshin-expanded-blocks` *(sementara `Xtra-Manager-Software`)* | Menunggu migrasi (repo `7.4 GB`) |
 
 ## 2. Inisialisasi & Sync Source
 ```bash
