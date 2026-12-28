@@ -1,23 +1,23 @@
 # HenshinOS (`henshin-17` · Android 17)
 
-> **Status:** Semua 6 repo inti ROM telah dimigrasi **standalone** (`fork: false`) ke [`github.com/HenshinOS`](https://github.com/HenshinOS) dengan branch seragam **`henshin-17`**.
+HenshinOS is a multi-device custom ROM built on top of LineageOS 24.0 (`android-17.0.0_r1`), keeping internal LineageOS HAL namespaces (`vendor.lineage.*`, `LineageSettings`) intact for clean security-patch merges while shipping its own UI, Liquid Glass, Performance/FAS contract, bootanimation, and product identity.
 
-## 1. Repositori Inti (`henshin-17`)
-| Repo | Path | Branch | Status |
-|---|---|---|---|
-| [`HenshinOS/android`](https://github.com/HenshinOS/android) | manifest | `henshin-17` | Standalone ✅ |
-| [`HenshinOS/android_frameworks_base`](https://github.com/HenshinOS/android_frameworks_base) | `frameworks/base` | `henshin-17` | Standalone ✅ *(8 deleted >100 MB gradle-8 zips stripped, tree 100% identical)* |
-| [`HenshinOS/android_packages_apps_Settings`](https://github.com/HenshinOS/android_packages_apps_Settings) | `packages/apps/Settings` | `henshin-17` | Standalone ✅ |
-| [`HenshinOS/android_packages_apps_SettingsIntelligence`](https://github.com/HenshinOS/android_packages_apps_SettingsIntelligence) | `packages/apps/SettingsIntelligence` | `henshin-17` | Standalone ✅ |
-| [`HenshinOS/android_packages_apps_HenshinOS_SetupWizard`](https://github.com/HenshinOS/android_packages_apps_HenshinOS_SetupWizard) | `packages/apps/SetupWizard` | `henshin-17` | Standalone ✅ |
-| [`HenshinOS/android_vendor_henshin_os`](https://github.com/HenshinOS/android_vendor_henshin_os) | `vendor/henshin` | `henshin-17` | Standalone ✅ (+ `bootanimation.zip`) |
+## 1. Core Repositories (`henshin-17`)
+| Repo | Path | Branch |
+|---|---|---|
+| [`HenshinOS/android`](https://github.com/HenshinOS/android) | manifest (`default.xml`) | `henshin-17` |
+| [`HenshinOS/android_frameworks_base`](https://github.com/HenshinOS/android_frameworks_base) | `frameworks/base` | `henshin-17` |
+| [`HenshinOS/android_packages_apps_Settings`](https://github.com/HenshinOS/android_packages_apps_Settings) | `packages/apps/Settings` | `henshin-17` |
+| [`HenshinOS/android_packages_apps_SettingsIntelligence`](https://github.com/HenshinOS/android_packages_apps_SettingsIntelligence) | `packages/apps/SettingsIntelligence` | `henshin-17` |
+| [`HenshinOS/android_packages_apps_HenshinOS_SetupWizard`](https://github.com/HenshinOS/android_packages_apps_HenshinOS_SetupWizard) | `packages/apps/SetupWizard` | `henshin-17` |
+| [`HenshinOS/android_vendor_henshin_os`](https://github.com/HenshinOS/android_vendor_henshin_os) | `vendor/henshin` | `henshin-17` |
 
-## 2. Inisialisasi & Sync Source
+## 2. Initialize & Sync (1 Command)
 ```bash
 mkdir -p ~/HenshinOS && cd ~/HenshinOS
-repo init -u https://github.com/LineageOS/android.git -b lineage-24.0 --git-lfs --no-clone-bundle
+repo init -u https://github.com/HenshinOS/android.git -b henshin-17 --git-lfs --no-clone-bundle
 ```
-Salin `snippets/henshin.xml` (dan opsional `snippets/gapps.xml`) ke `.repo/local_manifests/`, lalu tambahkan local manifest device kamu (contoh `marble` dari `Xms-labs`).
+*(Optional GMS: copy `snippets/gapps.xml` into `.repo/local_manifests/`. Add your device/kernel/vendor manifest into `.repo/local_manifests/` — for Poco F5 `marble`, use `Xms-labs`.)*
 
 ```bash
 repo sync -c --no-clone-bundle --no-tags --optimized-fetch --prune --force-sync -j$(nproc --all)
@@ -25,21 +25,18 @@ repo sync -c --no-clone-bundle --no-tags --optimized-fetch --prune --force-sync 
 
 ## 3. Build ROM
 ```bash
-# GMS (default dari vendor/henshin/vendorsetup.sh)
-export WITH_GMS=true
-# atau Vanilla:
-# export WITH_GMS=false
+# GMS is enabled by default in vendor/henshin/vendorsetup.sh
+export WITH_GMS=true        # or false for Vanilla
 
 source build/envsetup.sh
-breakfast marble        # akan menjadi: breakfast henshin_marble setelah Rebrand Tier 7
-m bacon                 # di ServerHive/RBE jangan tambahkan -j4
+lunch henshin_<device>-cp2a-userdebug   # e.g. henshin_marble
+m bacon                                 # omit -j4 on RBE/ServerHive
 ```
 
-## 4. Output Paket OTA
-`vendor/henshin/build/tasks/henshin_package.mk` otomatis menghasilkan:
+Output OTA zip:
 ```text
 out/target/product/<device>/HenshinOS-<HENSHIN_VERSION>-<device>-<DATE>-<OFFICIAL|COMMUNITY>-<GMS|VANILLA>.zip
 ```
 
-## 5. Build Kernel (`marble` 6.6 Kleaf / Bazel)
-Kernel `6.6.166-EriPrjkt-Xms` (`kernel/platform/kernel-6.6/vendor/xiaomi/marble-kernel`) memakai **Kleaf/Bazel** via `marble-build` dan dibangun bersama `boot`, `vendor_boot`, `vendor_dlkm`, dan `system_dlkm`.
+## 4. Porting a New Device
+See [`vendor/henshin/docs/porting_device.md`](https://github.com/HenshinOS/android_vendor_henshin_os/blob/henshin-17/docs/porting_device.md) and [`vendor/henshin/docs/performance_contract.md`](https://github.com/HenshinOS/android_vendor_henshin_os/blob/henshin-17/docs/performance_contract.md).
