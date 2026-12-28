@@ -1,16 +1,16 @@
 # HenshinOS (`henshin-17` · Android 17)
 
-> **Status:** Work in Progress — migrasi standalone repo inti ke [`github.com/HenshinOS`](https://github.com/HenshinOS) (tanpa badge `forked from`), rebrand builder (`lineage_*` → `henshin_*`), dan panel `Performance` + FAS sedang berlangsung.
+> **Status:** Semua 6 repo inti ROM telah dimigrasi **standalone** (`fork: false`) ke [`github.com/HenshinOS`](https://github.com/HenshinOS) dengan branch seragam **`henshin-17`**.
 
-## 1. Status Migrasi Repo Inti (`henshin-17`)
+## 1. Repositori Inti (`henshin-17`)
 | Repo | Path | Branch | Status |
 |---|---|---|---|
 | [`HenshinOS/android`](https://github.com/HenshinOS/android) | manifest | `henshin-17` | Standalone ✅ |
-| [`HenshinOS/android_vendor_henshin_os`](https://github.com/HenshinOS/android_vendor_henshin_os) | `vendor/henshin` | `henshin-17` | Standalone ✅ (+ `bootanimation.zip`) |
+| [`HenshinOS/android_frameworks_base`](https://github.com/HenshinOS/android_frameworks_base) | `frameworks/base` | `henshin-17` | Standalone ✅ *(8 deleted >100 MB gradle-8 zips stripped, tree 100% identical)* |
+| [`HenshinOS/android_packages_apps_Settings`](https://github.com/HenshinOS/android_packages_apps_Settings) | `packages/apps/Settings` | `henshin-17` | Standalone ✅ |
 | [`HenshinOS/android_packages_apps_SettingsIntelligence`](https://github.com/HenshinOS/android_packages_apps_SettingsIntelligence) | `packages/apps/SettingsIntelligence` | `henshin-17` | Standalone ✅ |
 | [`HenshinOS/android_packages_apps_HenshinOS_SetupWizard`](https://github.com/HenshinOS/android_packages_apps_HenshinOS_SetupWizard) | `packages/apps/SetupWizard` | `henshin-17` | Standalone ✅ |
-| [`HenshinOS/android_packages_apps_Settings`](https://github.com/HenshinOS/android_packages_apps_Settings) | `packages/apps/Settings` | `henshin-17` | Standalone ✅ |
-| `android_frameworks_base` | `frameworks/base` | `henshin-expanded-blocks` *(sementara `Xtra-Manager-Software`)* | Menunggu migrasi (repo `7.4 GB`) |
+| [`HenshinOS/android_vendor_henshin_os`](https://github.com/HenshinOS/android_vendor_henshin_os) | `vendor/henshin` | `henshin-17` | Standalone ✅ (+ `bootanimation.zip`) |
 
 ## 2. Inisialisasi & Sync Source
 ```bash
@@ -31,7 +31,7 @@ export WITH_GMS=true
 # export WITH_GMS=false
 
 source build/envsetup.sh
-breakfast marble        # akan menjadi: breakfast henshin_marble setelah Tier 7
+breakfast marble        # akan menjadi: breakfast henshin_marble setelah Rebrand Tier 7
 m bacon                 # di ServerHive/RBE jangan tambahkan -j4
 ```
 
