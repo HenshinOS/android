@@ -6,6 +6,7 @@ HenshinOS is a multi-device custom ROM built on top of LineageOS 24.0 (`android-
 | Repo | Path | Branch |
 |---|---|---|
 | [`HenshinOS/android`](https://github.com/HenshinOS/android) | manifest (`default.xml`) | `henshin-17` |
+| [`HenshinOS/android_build_soong`](https://github.com/HenshinOS/android_build_soong) | `build/soong` | `henshin-17` |
 | [`HenshinOS/android_frameworks_base`](https://github.com/HenshinOS/android_frameworks_base) | `frameworks/base` | `henshin-17` |
 | [`HenshinOS/android_packages_apps_Settings`](https://github.com/HenshinOS/android_packages_apps_Settings) | `packages/apps/Settings` | `henshin-17` |
 | [`HenshinOS/android_packages_apps_SettingsIntelligence`](https://github.com/HenshinOS/android_packages_apps_SettingsIntelligence) | `packages/apps/SettingsIntelligence` | `henshin-17` |

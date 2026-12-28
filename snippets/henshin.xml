@@ -5,6 +5,9 @@
   <remove-project name="LineageOS/android" />
   <project path="android" name="android" remote="henshin" revision="henshin-17" />
 
+  <remove-project name="LineageOS/android_build_soong" />
+  <project path="build/soong" name="android_build_soong" remote="henshin" revision="henshin-17" groups="pdk,tradefed,sysui-studio" />
+
   <remove-project name="LineageOS/android_frameworks_base" />
   <project path="frameworks/base" name="android_frameworks_base" remote="henshin" revision="henshin-17" />
 
