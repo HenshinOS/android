@@ -18,7 +18,7 @@ HenshinOS is a multi-device custom ROM built on top of LineageOS 24.0 (`android-
 mkdir -p ~/HenshinOS && cd ~/HenshinOS
 repo init -u https://github.com/HenshinOS/android.git -b henshin-17 --git-lfs --no-clone-bundle
 ```
-*(Optional GMS: copy `snippets/gapps.xml` into `.repo/local_manifests/`. Add your device/kernel/vendor manifest into `.repo/local_manifests/`, for example `Xms-labs` for Poco F5 `marble`.)*
+*(Optional GMS: copy `snippets/gapps.xml` into `.repo/local_manifests/` before syncing. Device, vendor, and kernel trees for 4.x, 5.x, or 6.x live in each maintainer's `.repo/local_manifests/`, for example `Xms-labs` for Poco F5 `marble`.)*
 
 ```bash
 repo sync -c --no-clone-bundle --no-tags --optimized-fetch --prune --force-sync -j$(nproc --all)
@@ -26,8 +26,9 @@ repo sync -c --no-clone-bundle --no-tags --optimized-fetch --prune --force-sync 
 
 ## 3. Build ROM
 ```bash
-# GMS is enabled by default in vendor/henshin/vendorsetup.sh
-export WITH_GMS=true        # or false for Vanilla
+# WITH_GMS is auto-detected from vendor/gapps (Vanilla if absent).
+# Override explicitly if needed:
+# export WITH_GMS=true      # or false for Vanilla
 
 source build/envsetup.sh
 lunch henshin_<device>-cp2a-userdebug   # e.g. henshin_marble
