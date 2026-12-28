@@ -23,5 +23,7 @@
   <remove-project name="LineageOS/android_packages_apps_Updater" />
   <project path="packages/apps/Updater" name="android_packages_apps_Updater" remote="henshin" revision="henshin-17" />
 
+  <project path="packages/apps/FaceUnlock" name="android_packages_apps_FaceUnlock" remote="henshin" revision="henshin-17" />
+
   <project path="vendor/henshin" name="android_vendor_henshin_os" remote="henshin" revision="henshin-17" />
 </manifest>
