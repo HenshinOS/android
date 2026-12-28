@@ -11,6 +11,7 @@ HenshinOS is a multi-device custom ROM built on top of LineageOS 24.0 (`android-
 | [`HenshinOS/android_packages_apps_Settings`](https://github.com/HenshinOS/android_packages_apps_Settings) | `packages/apps/Settings` | `henshin-17` |
 | [`HenshinOS/android_packages_apps_SettingsIntelligence`](https://github.com/HenshinOS/android_packages_apps_SettingsIntelligence) | `packages/apps/SettingsIntelligence` | `henshin-17` |
 | [`HenshinOS/android_packages_apps_HenshinOS_SetupWizard`](https://github.com/HenshinOS/android_packages_apps_HenshinOS_SetupWizard) | `packages/apps/SetupWizard` | `henshin-17` |
+| [`HenshinOS/android_packages_apps_Updater`](https://github.com/HenshinOS/android_packages_apps_Updater) | `packages/apps/Updater` | `henshin-17` |
 | [`HenshinOS/android_vendor_henshin_os`](https://github.com/HenshinOS/android_vendor_henshin_os) | `vendor/henshin` | `henshin-17` |
 
 ## 2. Initialize & Sync (1 Command)
