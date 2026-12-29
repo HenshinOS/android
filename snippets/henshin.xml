@@ -26,4 +26,10 @@
   <project path="packages/apps/FaceUnlock" name="android_packages_apps_FaceUnlock" remote="henshin" revision="henshin-17" />
 
   <project path="vendor/henshin" name="android_vendor_henshin_os" remote="henshin" revision="henshin-17" />
+
+  <remove-project name="LineageOS/android_system_security" />
+  <project path="system/security" name="android_system_security" remote="henshin" revision="henshin-17" groups="pdk" />
+
+  <remove-project name="platform/external/rust/crates/openssl" />
+  <project path="external/rust/crates/openssl" name="android_external_rust_crates_openssl" remote="henshin" revision="henshin-17" groups="pdk" />
 </manifest>
