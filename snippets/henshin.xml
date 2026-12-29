@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<manifest>
+  <remote name="henshin" fetch="https://github.com/HenshinOS" />
+
+  <remove-project name="LineageOS/android" />
+  <project path="android" name="android" remote="henshin" revision="henshin-17" />
+
+  <remove-project name="LineageOS/android_build_soong" />
+  <project path="build/soong" name="android_build_soong" remote="henshin" revision="henshin-17" groups="pdk,tradefed,sysui-studio" />
+
+  <remove-project name="LineageOS/android_frameworks_base" />
+  <project path="frameworks/base" name="android_frameworks_base" remote="henshin" revision="henshin-17" />
+
+  <remove-project name="LineageOS/android_packages_apps_Settings" />
+  <project path="packages/apps/Settings" name="android_packages_apps_Settings" remote="henshin" revision="henshin-17" groups="pdk-fs,pdk-cw-tvc,sysui-studio" />
+
+  <remove-project name="LineageOS/android_packages_apps_SettingsIntelligence" />
+  <project path="packages/apps/SettingsIntelligence" name="android_packages_apps_SettingsIntelligence" remote="henshin" revision="henshin-17" groups="pdk-fs" />
+
+  <remove-project name="LineageOS/android_packages_apps_SetupWizard" />
+  <project path="packages/apps/SetupWizard" name="android_packages_apps_HenshinOS_SetupWizard" remote="henshin" revision="henshin-17" />
+
+  <remove-project name="LineageOS/android_packages_apps_Updater" />
+  <project path="packages/apps/Updater" name="android_packages_apps_Updater" remote="henshin" revision="henshin-17" />
+
+  <project path="packages/apps/FaceUnlock" name="android_packages_apps_FaceUnlock" remote="henshin" revision="henshin-17" />
+
+  <project path="vendor/henshin" name="android_vendor_henshin_os" remote="henshin" revision="henshin-17" />
+</manifest>

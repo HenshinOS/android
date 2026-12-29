@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<manifest>
+  <remote name="mindthegapps" fetch="https://github.com/MindTheGapps" />
+  <project path="vendor/gapps" name="vendor_gapps" remote="mindthegapps" revision="cinnamonbun" />
+  <project path="vendor/partner_gms" name="android_vendor_partner_gms" remote="henshin" revision="henshin-17" />
+</manifest>
