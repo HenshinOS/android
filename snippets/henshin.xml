@@ -3,19 +3,25 @@
   <remote name="henshin" fetch="https://github.com/HenshinOS" />
 
   <remove-project name="LineageOS/android" />
-  <project path="android" name="android" remote="henshin" revision="henshin-17" />
+  <project path="android" name="android" remote="henshin" revision="henshin-17-spoofing" />
+
+  <remove-project name="LineageOS/android_bionic" />
+  <project path="bionic" name="android_bionic" remote="henshin" revision="henshin-17-spoofing" groups="pdk" />
+
+  <remove-project name="LineageOS/android_system_core" />
+  <project path="system/core" name="android_system_core" remote="henshin" revision="henshin-17-spoofing" groups="pdk" />
 
   <remove-project name="LineageOS/android_build_soong" />
   <project path="build/soong" name="android_build_soong" remote="henshin" revision="henshin-17" groups="pdk,tradefed,sysui-studio" />
 
   <remove-project name="LineageOS/android_frameworks_base" />
-  <project path="frameworks/base" name="android_frameworks_base" remote="henshin" revision="henshin-17" />
+  <project path="frameworks/base" name="android_frameworks_base" remote="henshin" revision="henshin-17-spoofing" />
 
   <remove-project name="LineageOS/android_packages_apps_Launcher3" />
   <project path="packages/apps/Launcher3" name="android_packages_apps_Henshin_Launcher3" remote="henshin" revision="henshin-17" groups="pdk-fs,sysui-studio,pdk-cw-tvc" />
 
   <remove-project name="LineageOS/android_packages_apps_Settings" />
-  <project path="packages/apps/Settings" name="android_packages_apps_Settings" remote="henshin" revision="henshin-17" groups="pdk-fs,pdk-cw-tvc,sysui-studio" />
+  <project path="packages/apps/Settings" name="android_packages_apps_Settings" remote="henshin" revision="henshin-17-spoofing" groups="pdk-fs,pdk-cw-tvc,sysui-studio" />
 
   <remove-project name="LineageOS/android_packages_apps_SettingsIntelligence" />
   <project path="packages/apps/SettingsIntelligence" name="android_packages_apps_SettingsIntelligence" remote="henshin" revision="henshin-17" groups="pdk-fs" />
@@ -32,7 +38,7 @@
 
   <project path="packages/apps/HenshinLockscreen" name="android_packages_apps_HenshinLockscreen" remote="henshin" revision="henshin-17" />
 
-  <project path="vendor/henshin" name="android_vendor_henshin_os" remote="henshin" revision="henshin-17" />
+  <project path="vendor/henshin" name="android_vendor_henshin_os" remote="henshin" revision="henshin-17-spoofing" />
 
   <remove-project name="LineageOS/android_system_security" />
   <project path="system/security" name="android_system_security" remote="henshin" revision="henshin-17" groups="pdk" />
