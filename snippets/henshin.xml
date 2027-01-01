@@ -39,4 +39,13 @@
 
   <remove-project name="platform/external/rust/crates/openssl" />
   <project path="external/rust/crates/openssl" name="android_external_rust_crates_openssl" remote="henshin" revision="henshin-17" groups="pdk" />
+
+  <remove-project name="LineageOS/android_bionic" />
+  <project path="bionic" name="android_bionic" remote="henshin" revision="henshin-17" groups="pdk" />
+
+  <remove-project name="LineageOS/android_system_core" />
+  <project path="system/core" name="android_system_core" remote="henshin" revision="henshin-17" groups="pdk" />
+
+  <remove-project name="LineageOS/android_system_sepolicy" />
+  <project path="system/sepolicy" name="android_system_sepolicy" remote="henshin" revision="henshin-17" groups="pdk" />
 </manifest>
